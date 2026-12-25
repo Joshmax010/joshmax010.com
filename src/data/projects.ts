@@ -1,0 +1,42 @@
+export const projects = [
+  {
+    tag: '智能体落地',
+    on: true,
+    status: '已开源',
+    name: 'muse-qq-resident',
+    desc: '让你的 Muse 住进 QQ：有自己的号、好友和群，每天早上八点在群里发 AI 日报。不做安装包，给提示词，让你自己的 Muse 动手装，踩过的坑全写在里面。',
+    href: 'https://github.com/Joshmax010/muse-qq-resident',
+    go: '去 GitHub 看 ↗',
+  },
+  {
+    tag: '健康工具',
+    on: true,
+    status: '已开源',
+    name: 'wedo-fitness',
+    desc: '安卓本地优先的营养记录与身体数据管理工具：记饮食、看热量和三大营养素、追踪体重趋势。无账号无广告，断网也能用，数据完全属于自己。',
+    href: 'https://github.com/Joshmax010/wedo-fitness',
+    go: '去 GitHub 看 ↗',
+  },
+  {
+    tag: 'Agent 工具',
+    on: true,
+    status: '已开源',
+    name: 'project-relay',
+    desc: '让 Agent 住进项目里：给 Git 项目建一份项目记忆，换会话、换设备、换 Agent 都不用重新交代。记录做到哪了、为什么这么写、下一步干什么，多 Agent 各写各的分区，合并要人批准。',
+    href: 'https://github.com/Joshmax010/project-relay',
+    go: '去 GitHub 看 ↗',
+  },
+  {
+    tag: '教程文档',
+    on: true,
+    status: '已开源',
+    name: 'science-online-guide',
+    desc: '写给零基础的科学上网完全指南：为什么需要、基础概念、开源客户端选择、机场怎么判断靠不靠谱、各平台配置步骤与常见问题排查，持续更新。',
+    href: 'https://github.com/Joshmax010/science-online-guide',
+    go: '去 GitHub 看 ↗',
+    links: [
+      { label: '去网站看 ↗', href: 'https://vpn.joshmax010.com' },
+      { label: '去 GitHub 看 ↗', href: 'https://github.com/Joshmax010/science-online-guide' },
+    ],
+  },
+];

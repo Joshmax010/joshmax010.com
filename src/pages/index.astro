@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+import ProjectCard from '../components/ProjectCard.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+const posts = Object.values(import.meta.glob('../content/posts/*.md', { eager: true }))
+  .sort((a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date));
+const slug = (p) => p.file.split('/').pop().replace('.md', '');
+const fmt = (d) => new Date(d).toISOString().slice(0, 10).replaceAll('-', '.');
+---
+<Base>
+  <div class="hero">
+    <div class="hero-single">
+        <h1 class="name-title rise" style="--d:0ms">Joshmax010</h1>
+        <div class="cta rise" style="--d:70ms">
+          <a class="btn btn-solid" href="#projects">看作品 ↓</a>
+          <a class="btn btn-outline" href="/posts">读文章 ↓</a>
+        </div>
+        <SocialLinks />
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="sec-head reveal">
+      <h2><span class="no">01</span>做出来的东西</h2>
+      <a class="more" href="/projects">全部项目 →</a>
+    </div>
+    <div class="proj-grid">
+      {projects.map((p) => <ProjectCard p={p} />)}
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal">
+      <h2><span class="no">02</span>最新文章</h2>
+      <a class="more" href="/posts">全部文章 →</a>
+    </div>
+    {posts.map((p) => (
+      <a class="post-row reveal" href={`/posts/${slug(p)}`}>
+        <time>{fmt(p.frontmatter.date)}</time>
+        <h3>{p.frontmatter.title}</h3>
+        <p>{p.frontmatter.summary}</p>
+      </a>
+    ))}
+  </section>
+
+  <section>
+    <div class="follow glass reveal">
+      <h2>在哪关注我</h2>
+      <p>抖音和公众号更新怎么更好地使用 Muse，GitHub 放做出来的东西。</p>
+      <SocialLinks />
+    </div>
+  </section>
+</Base>

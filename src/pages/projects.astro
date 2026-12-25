@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+import ProjectCard from '../components/ProjectCard.astro';
+---
+<Base title="项目" active="projects">
+  <div class="page-head">
+    <h1>项目</h1>
+    <p class="lede">每个项目都是我定方向、做取舍、验收，AI 团队交付。在线跑的、已开源的、天天在用的，才放这里。</p>
+  </div>
+  <section style="padding-top:24px">
+    <div class="proj-grid">
+      {projects.map((p) => <ProjectCard p={p} />)}
+    </div>
+  </section>
+</Base>

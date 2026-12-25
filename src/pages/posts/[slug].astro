@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+export function getStaticPaths() {
+  const posts = import.meta.glob('../../content/posts/*.md', { eager: true });
+  return Object.entries(posts).map(([path, mod]) => ({
+    params: { slug: path.split('/').pop().replace('.md', '') },
+    props: { mod },
+  }));
+}
+const { mod } = Astro.props;
+const { Content } = mod;
+const fm = mod.frontmatter;
+---
+<Base title={fm.title} description={fm.summary} active="posts">
+  <article class="article page-head">
+    <h1>{fm.title}</h1>
+    <div class="meta">{new Date(fm.date).toISOString().slice(0,10).replaceAll('-','.')} · Joshmax010</div>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

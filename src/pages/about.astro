@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+<Base title="关于" active="about">
+  <div class="page-head">
+    <h1>关于我</h1>
+    <p class="lede">定方向、做取舍、验收结果，带 AI 团队交产品。</p>
+  </div>
+  <section class="about" style="padding-top:20px">
+    <p>我是 josh，做 AI 产品和内容。做事方式很简单：我定方向、做取舍、验收结果，执行交给我的 AI 团队——三个 AI 员工组队干活，内部讨论、拿方案、再动手。</p>
+    <p>做出来的东西都摆在项目页：营养记录产品 wedo 双端在跑、把 AI 接进 QQ 的整套思路已开源、agent 工坊里三个 AI 员工组队交付。抖音单条做到过 20 万+ 播放。</p>
+    <p>抖音和公众号在更新同一件事：我怎么用 Muse 把产品、内容、运营整条链跑通。工具实测、智能体落地、开源项目，踩过的坑都讲。</p>
+    <div class="now-line"><b>现在</b>（2026.12）：用 Muse 跑抖音和公众号的运营长任务：选题、写稿、配图、排版全包，我只在手机上审稿。</div>
+    <div class="facts">
+      <div class="fact glass reveal"><div class="k">战绩</div><div class="v">抖音单条 20 万+ · 开源项目在跑</div></div>
+      <div class="fact glass reveal"><div class="k">做事方式</div><div class="v">我拍板，AI 团队交成品</div></div>
+      <div class="fact glass reveal"><div class="k">在更新</div><div class="v">抖音 Joshmax010 · 公众号 Josh聊AI</div></div>
+      <div class="fact glass reveal"><div class="k">代码在哪</div><div class="v">GitHub Joshmax010</div></div>
+    </div>
+    <div class="follow glass reveal">
+      <h2>关注我</h2>
+      <p>想看我怎么用 AI 做东西，去这三个地方。</p>
+      <SocialLinks />
+    </div>
+  </section>
+</Base>

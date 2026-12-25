@@ -1,0 +1,12 @@
+---
+const { p } = Astro.props;
+const links = p.links ?? [{ label: p.go, href: p.href }];
+---
+<div class="proj glass reveal">
+  <div class="tag"><span>{p.tag}</span><span class="status"><i class={`status-dot ${p.on ? 'on' : 'doing'}`}></i>{p.status}</span></div>
+  <h3>{p.name}</h3>
+  <p>{p.desc}</p>
+  <div class="go-row">
+    {links.map((l) => <a class="go-btn" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+  </div>
+</div>

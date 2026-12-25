@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+const posts = Object.values(import.meta.glob('../../content/posts/*.md', { eager: true }))
+  .sort((a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date));
+const slug = (p) => p.file.split('/').pop().replace('.md', '');
+const fmt = (d) => new Date(d).toISOString().slice(0, 10).replaceAll('-', '.');
+---
+<Base title="文章" active="posts">
+  <div class="page-head">
+    <h1>文章</h1>
+    <p class="lede">公众号文章的存档版。写一篇，存一篇，踩过的坑都留着。</p>
+  </div>
+  <section style="padding-top:24px">
+    {posts.map((p) => (
+      <a class="post-row reveal" href={`/posts/${slug(p)}`}>
+        <time>{fmt(p.frontmatter.date)}</time>
+        <h3>{p.frontmatter.title}</h3>
+        <p>{p.frontmatter.summary}</p>
+      </a>
+    ))}
+  </section>
+</Base>
